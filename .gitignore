@@ -1,0 +1,6 @@
+.env
+.env*
+.env.local
+services/identity/.env.local
+__pycache__/
+*.pyc

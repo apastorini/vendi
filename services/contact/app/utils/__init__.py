@@ -1,0 +1,1 @@
+"""Utilities for Contact Service"""

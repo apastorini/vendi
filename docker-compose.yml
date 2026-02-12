@@ -1,0 +1,205 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database - Single instance for all services (Iter 1)
+  postgres:
+    image: postgres:15-alpine
+    container_name: ia_postgres
+    environment:
+      POSTGRES_USER: ia_user
+      POSTGRES_PASSWORD: ia_password
+      POSTGRES_DB: ia_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ia_user -d ia_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ia_network
+
+  # Identity Service (existing from Session #1-3)
+  identity:
+    build:
+      context: ./services/identity
+      dockerfile: Dockerfile
+    container_name: ia_identity
+    environment:
+      DATABASE_URL: postgresql://ia_user:ia_password@postgres:5432/ia_dev
+      JWT_SECRET: your-secret-key-change-in-production
+      SERVICE_NAME: identity
+      SERVICE_PORT: 8001
+      RESEND_API_KEY: ${RESEND_API_KEY:-mock}
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - ia_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Business Profile Service
+  business:
+    build:
+      context: ./services/business
+      dockerfile: Dockerfile
+    container_name: ia_business
+    environment:
+      DATABASE_URL: postgresql://ia_user:ia_password@postgres:5432/ia_dev
+      JWT_SECRET: your-secret-key-change-in-production
+      SERVICE_NAME: business
+      SERVICE_PORT: 8002
+    ports:
+      - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      identity:
+        condition: service_healthy
+    networks:
+      - ia_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Contact Service
+  contact:
+    build:
+      context: ./services/contact
+      dockerfile: Dockerfile
+    container_name: ia_contact
+    environment:
+      DATABASE_URL: postgresql://ia_user:ia_password@postgres:5432/ia_dev
+      JWT_SECRET: your-secret-key-change-in-production
+      SERVICE_NAME: contact
+      SERVICE_PORT: 8003
+    ports:
+      - "8003:8003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      identity:
+        condition: service_healthy
+    networks:
+      - ia_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # WhatsApp Service (Twilio Integration)
+  whatsapp:
+    build:
+      context: ./services/whatsapp
+      dockerfile: Dockerfile
+    container_name: ia_whatsapp
+    environment:
+      DATABASE_URL: postgresql://ia_user:ia_password@postgres:5432/ia_dev
+      JWT_SECRET: your-secret-key-change-in-production
+      SERVICE_NAME: whatsapp
+      SERVICE_PORT: 8004
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+    ports:
+      - "8004:8004"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      identity:
+        condition: service_healthy
+    networks:
+      - ia_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Campaign Service
+  campaign:
+    build:
+      context: ./services/campaign
+      dockerfile: Dockerfile
+    container_name: ia_campaign
+    environment:
+      DATABASE_URL: postgresql://ia_user:ia_password@postgres:5432/ia_dev
+      JWT_SECRET: your-secret-key-change-in-production
+      SERVICE_NAME: campaign
+      SERVICE_PORT: 8005
+    ports:
+      - "8005:8005"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      identity:
+        condition: service_healthy
+      contact:
+        condition: service_healthy
+    networks:
+      - ia_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./services/app
+      dockerfile: Dockerfile
+      target: development
+    container_name: ia_frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8001
+      VITE_IDENTITY_SERVICE: http://localhost:8001
+      VITE_BUSINESS_SERVICE: http://localhost:8002
+      VITE_CONTACT_SERVICE: http://localhost:8003
+      VITE_WHATSAPP_SERVICE: http://localhost:8004
+      VITE_CAMPAIGN_SERVICE: http://localhost:8005
+    ports:
+      - "3000:5173"
+    depends_on:
+      - identity
+      - business
+      - contact
+      - whatsapp
+      - campaign
+    networks:
+      - ia_network
+    volumes:
+      - ./services/app/src:/app/src
+    command: npm run dev
+
+  # Redis (optional, for Iter 2+ caching)
+  redis:
+    image: redis:7-alpine
+    container_name: ia_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - ia_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  ia_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
