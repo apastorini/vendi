@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # PostgreSQL Database - Single instance for all services (Iter 1)
   postgres:

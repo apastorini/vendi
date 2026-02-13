@@ -252,10 +252,17 @@ c:\ia-dev/
 │       └── [old files]
 │
 ├── docs/                              # Project documentation
+│   ├── README.md                      # Overview breve + quick start
+│   ├── QUICK_START.md                 # 30 segundos para ejecutar
+│   ├── PROGRESS.md                    # Progreso iteraciones + timeline
+│   ├── DOCUMENTATION_MAP.md           # Guía navegación
+│   ├── SUMMARY.md                     # Resumen ejecutivo
+│   ├── DOCUMENTATION_CLEANUP.md       # Cómo se reorganizó
 │   └── casos de uso.md                # Original requirements (10 use cases)
 │
 ├── docker-compose.yml                 # Service orchestration
-├── README.md                          # Este archivo (punto de entrada)
+├── INDEX.md ⭐                        # Master README (punto de entrada)
+├── .env.local.example                 # Environment variables template
 └── [otros archivos de config]
 ```
 

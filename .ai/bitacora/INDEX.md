@@ -108,6 +108,35 @@ Este directorio contiene la bitácora de cada sesión de trabajo, organizadas cr
 
 ---
 
+### ✅ **Sesión #6: Docker Setup & Documentation Reorganization**
+
+**Fecha:** 2026-02-13  
+**Objetivo:** Corregir Docker + Organizar documentación en carpeta docs/  
+**Status:** ✅ Completada
+
+**Archivos de bitácora:**
+- [PROMPT.md](./2026-02-13_006_docker-setup-docs-reorganization/PROMPT.md) - Problemas: docker-compose duplicado, version obsoleta, docs dispersas
+- [DELIVERABLES.md](./2026-02-13_006_docker-setup-docs-reorganization/DELIVERABLES.md) - Docker fixed + docs organized
+- [CHANGES.md](./2026-02-13_006_docker-setup-docs-reorganization/CHANGES.md) - Matriz de cambios completa
+- [NOTES.md](./2026-02-13_006_docker-setup-docs-reorganization/NOTES.md) - Decisiones técnicas + FAQs
+
+**Entregas:**
+- ✅ Eliminado `docker-compose.yaml` (duplicado)
+- ✅ Removido `version: '3.8'` de docker-compose.yml (obsoleto)
+- ✅ Creado `.env.local.example` (75 líneas, todas las variables)
+- ✅ Creados 6 x `.dockerignore` (5 servicios Python + 1 frontend)
+- ✅ Creada carpeta `docs/` en raíz
+- ✅ Movidos 6 archivos .md: README, QUICK_START, PROGRESS, DOCUMENTATION_MAP, SUMMARY, DOCUMENTATION_CLEANUP
+- ✅ Actualizado INDEX.md con referencias correctas
+- ✅ Bitácora #6 completa
+
+**Status:** ✅ Docker setup ready for `docker-compose up -d`  
+**No breaking changes:** ✅ Todo incremental
+
+**Duración:** ~1.5 horas
+
+---
+
 ## 📊 Resumen de Entregas
 
 | Sesión | Tipo | Entregas | Líneas |
@@ -117,7 +146,8 @@ Este directorio contiene la bitácora de cada sesión de trabajo, organizadas cr
 | #3 | Docs | Memory Bank system | ~1200 |
 | #4 | Docs | ROADMAP + ADRs | ~1900 |
 | #5 | Code+Infra | 4 services + UI + Docker | ~9300 |
-| **TOTAL** | | | **~14,120** |
+| #6 | DevOps+Docs | Docker setup + docs organization | ~150 |
+| **TOTAL** |  |  | **~14,270** |
 
 ---
 
@@ -133,6 +163,9 @@ Este directorio contiene la bitácora de cada sesión de trabajo, organizadas cr
 
 **¿Por qué se eligió Docker Compose?**
 → Lee Sesión #5 NOTES + ADR-009
+
+**¿Como configurar variables de entorno?**
+→ Lee Sesión #6 NOTES - FAQs
 
 **¿Cómo está estructurada la BD?**
 → Lee Sesión #4 NOTES + Sesión #5 DELIVERABLES

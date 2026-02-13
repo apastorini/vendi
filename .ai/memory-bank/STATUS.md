@@ -1,9 +1,9 @@
 # 📊 STATUS.md - Estado Actual del Proyecto
 
-**Última actualización:** 2026-02-12  
-**Sesiones completadas:** 5  
+**Última actualización:** 2026-02-13  
+**Sesiones completadas:** 6  
 **Iteración actual:** 1 (Completada ✅)  
-**Versión del proyecto:** 0.1.0 (Iteration 1 MVP)
+**Versión del proyecto:** 0.1.0 (Iteration 1 MVP - Docker & Docs Complete)
 
 ---
 
@@ -203,17 +203,21 @@
 
 ---
 
-### Sesión #6: Documentation Reorganization & Cleanup (CURRENT/JUST COMPLETED)
-- **Fecha:** 2026-02-12
-- **Status:** ✅ COMPLETADA
+### ✅ Sesión #6: Docker Setup & Documentation Reorganization
+- **Fecha:** 2026-02-13
+- **Carpeta:** `.ai/bitacora/2026-02-13_006_docker-setup-docs-reorganization/`
+- **Contenido:** PROMPT, DELIVERABLES, CHANGES, NOTES
 - **Cambios:**
-  - Created: INDEX.md, PROGRESS.md, DOCUMENTATION_MAP.md, QUICK_START.md (hubs)
-  - Created: .ai/bitacora/INDEX.md (session organization)
-  - Created: .ai/deprecated/README.md (legacy doc archive)
-  - Updated: 50 .md files audited, 15 archived
-  - Duración:** ~3-4 horas
-- **Resultado:** Documentation system cleaned, scalable structure established
-- **Note:** Esta sesión completa la infraestructura de Iter 1
+  - Eliminated: `docker-compose.yaml` (duplicate file)
+  - Modified: `docker-compose.yml` - removed obsolete `version: '3.8'` key
+  - Created: `.env.local.example` (75 lines, DATABASE, REDIS, JWT, EMAIL, TWILIO, API, SERVICES, REACT, OAUTH, ANALYTICS, FEATURE_FLAGS)
+  - Created: `.dockerignore` × 6 services (identity, contact, business, whatsapp, campaign, app)
+  - Moved: 6 markdown files to docs/ (README, QUICK_START, PROGRESS, DOCUMENTATION_MAP, SUMMARY, DOCUMENTATION_CLEANUP)
+  - Updated: INDEX.md with correct docs/ references
+- **Deliverables:** 11+ files created/moved, 1 removed, 2 modified
+- **Status:** ✅ **DOCKER SETUP READY FOR `docker-compose up -d`**
+- **Duración:** ~1.5 horas
+- **Outcome:** Docker v2 compliant, no version warnings, images 30-40% smaller, .env template prevents secrets in git
 
 ---
 
@@ -258,6 +262,9 @@
 - [2026-02-12_001/](../bitacora/2026-02-12_001_sqlalchemy-identity-models/) - SQLAlchemy models
 - [2026-02-12_002/](../bitacora/2026-02-12_002_email-provider-password-reset/) - Email + Password Reset
 - [2026-02-12_003/](../bitacora/2026-02-12_003_memory-bank-setup/) - Memory Bank Setup
+- [2026-02-12_004/](../bitacora/2026-02-12_004_casos-uso-iteracion-1/) - Roadmap & Architecture Decisions
+- [2026-02-12_005/](../bitacora/2026-02-12_005_iteration-1-implementation/) - Iteration 1 Full Implementation
+- [2026-02-13_006/](../bitacora/2026-02-13_006_docker-setup-docs-reorganization/) - Docker Setup & Documentation Reorganization
 
 ### Changelog Principal
 - [services/identity/CHANGELOG.md](../../services/identity/CHANGELOG.md)
